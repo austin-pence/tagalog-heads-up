@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5031a6">
+<title>Hulaan! · Tagalog guessing game</title>
+<style>
+:root{font-family:ui-rounded,"Segoe UI",system-ui,sans-serif;color:#252136;background:#f8f5ee;font-synthesis:none;--purple:#5031a6;--muted:#716b80}*{box-sizing:border-box}body{margin:0;min-height:100svh}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #f1ae3b;outline-offset:4px}button{border:0}button:disabled{cursor:default;opacity:.6}[hidden]{display:none!important}.wrap{max-width:1000px;margin:auto;padding:28px 28px 20px}.brand{font-weight:850;font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.brand-icon{background:var(--purple);color:white;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;transform:rotate(-8deg)}header{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:12px;font-weight:700;color:var(--muted);border:1px solid #ddd7e7;border-radius:24px;padding:8px 12px}.intro{margin:40px 0 25px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--purple);text-transform:uppercase}h1{font-size:clamp(40px,7vw,66px);line-height:1.04;letter-spacing:-3px;margin:12px 0 16px}h1 span{color:var(--purple)}p{line-height:1.6;color:var(--muted)}.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}.card{background:#fff;border:1px solid #e8e2ef;border-radius:24px;padding:26px}.card h2{font-size:19px;margin:0 0 20px;letter-spacing:-.5px}.field{margin:0 0 20px}label,.field-title{display:block;font-size:13px;font-weight:750;margin-bottom:9px}select{width:100%;padding:13px;border:1px solid #ded8e8;border-radius:11px;background:#fbf9fe;color:#252136}.choices{display:flex;gap:8px}.choice{flex:1;background:#f4f1f9;color:#716b80;border:1px solid transparent;border-radius:11px;padding:12px 5px;font-size:14px;font-weight:700}.choice[aria-pressed=true]{background:#ede6ff;border-color:#9e86db;color:var(--purple)}.primary{background:var(--purple);color:#fff;width:100%;padding:17px;border-radius:13px;font-weight:750;font-size:17px}.primary:hover{background:#402287}.note{font-size:12px;text-align:center;margin:13px 0 0}.how{background:#ede7f6;border-radius:24px;padding:27px}.how h2{font-size:19px;margin:0 0 22px}.step{display:flex;gap:13px;margin:20px 0}.step b{background:#fff;color:var(--purple);width:29px;height:29px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;font-size:13px}.step p{font-size:14px;color:#5c526f;margin:1px 0}.step strong{color:#302542}.tip{font-size:13px;border-top:1px solid #d8cde7;margin-top:24px;padding-top:18px;color:#695b7b;line-height:1.6}footer{text-align:center;font-size:12px;color:#89818f;margin-top:28px}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.quiet{background:#eae4f2;color:#503d71;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:700}.game-meta{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px}.timer{font-size:25px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--purple)}.game-area{margin-top:24px}.word-card{background:var(--purple);color:#fff;border-radius:26px;min-height:clamp(200px,45svh,430px);padding:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.word-card:before,.word-card:after{content:"";position:absolute;border:1px solid #ffffff15;border-radius:50%;width:350px;height:350px;pointer-events:none}.word-card:before{left:-230px;top:-150px}.word-card:after{right:-200px;bottom:-230px}.word-label{font-size:12px;text-transform:uppercase;letter-spacing:2px;opacity:.65;margin-bottom:12px}.word{font-size:clamp(36px,8vw,88px);font-weight:850;line-height:1.15;letter-spacing:-1.5px;overflow-wrap:anywhere}.progress{height:5px;background:#ffffff22;position:absolute;bottom:0;left:0;width:100%}.progress span{height:100%;background:#efc576;display:block;width:100%;transition:width .2s linear}.actions{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}.actions button{padding:21px 12px;border-radius:16px;font-weight:800;font-size:21px;min-height:70px}.wrong{background:#f9e3df;color:#a83d38}.correct{background:#dcefe2;color:#236c43}.game-hint{text-align:center;font-size:12px;color:var(--muted);margin:13px 0}.urgent{color:#b53d38}.summary{text-align:center;max-width:650px;margin:35px auto}.summary h1{font-size:45px;letter-spacing:-2px}.score{font-weight:900;font-size:80px;line-height:1;color:var(--purple);margin-top:25px}.stats{display:flex;justify-content:center;gap:35px;margin:25px 0}.stats strong{display:block;font-size:25px}.stats span{font-size:13px;color:var(--muted)}.results{text-align:left;max-height:270px;overflow:auto;margin:25px 0;border-top:1px solid #e8e2ef}.result{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid #e8e2ef;gap:12px}.result span{font-size:13px;font-weight:700}.result .yes{color:#236c43}.result .no{color:#a83d38}.summary-buttons{display:flex;gap:10px}.summary-buttons .quiet{flex:1}.summary-buttons .primary{flex:2}.countdown{font-size:110px;font-weight:900}.ready-note{color:#ffffffc9;margin:15px 0 0}.paused-title{font-size:45px;font-weight:850}.round-status{min-height:22px;text-align:center;color:var(--muted);font-size:12px;margin:10px 0 0}@media(max-width:650px){.wrap{padding:20px 18px}.layout{grid-template-columns:1fr;gap:18px}.intro{margin-top:30px}h1{letter-spacing:-2px}.card,.how{padding:22px}.pill{font-size:10px;padding:7px 9px}.game-meta{gap:10px;font-size:12px}.actions{gap:10px}.actions button{font-size:18px}.summary h1{font-size:37px}.game-area{margin-top:20px}}@media(orientation:landscape) and (max-height:550px){.wrap{padding:12px 25px}.game-area{margin-top:10px}.game-top{margin-bottom:10px}.word-card{min-height:40svh;padding:15px}.actions{margin-top:10px}.actions button{padding:12px;min-height:50px}.game-hint{margin:5px}.game-area~footer{display:none}.word{font-size:clamp(36px,8vw,70px)}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.team-board{display:grid;grid-template-columns:1fr 1fr;gap:18px}.team-panel{min-width:0}.team-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;font-size:18px;font-weight:800}.team-points{font-size:28px;font-variant-numeric:tabular-nums}.team-panel .word-card{min-height:38svh;padding:22px 15px}.team-panel .word{font-size:clamp(25px,4.4vw,58px);letter-spacing:-1px}.team-panel.right .word-card{background:#126e78}.team-panel.right .team-points{color:#126e78}.team-panel .actions{gap:8px}.team-panel .actions button{font-size:16px;padding:16px 7px;min-height:58px}.team-status{min-height:42px;text-align:center;font-size:13px;color:var(--muted);margin:10px 0}.team-tools{display:flex;justify-content:center;margin:8px}.team-summary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:25px 0}.team-summary>div{background:#ede7f6;border-radius:18px;padding:20px}.team-summary>div:last-child{background:#e0f1ef}.team-summary strong{display:block;font-size:50px;color:var(--purple)}.team-summary>div:last-child strong{color:#126e78}.team-summary span{font-size:14px;font-weight:750}@media(max-width:650px){.team-board{gap:10px}.team-heading{font-size:14px}.team-panel .word-card{border-radius:18px;padding:15px 8px}.team-panel .word{font-size:clamp(22px,5vw,36px)}.team-panel .actions{grid-template-columns:1fr}.team-panel .actions button{min-height:44px;padding:12px 5px;font-size:14px}.team-panel .word-label{font-size:9px;letter-spacing:1px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand"><span class="brand-icon" aria-hidden="true">?</span> hulaan!</div><button class="quiet" id="sound" type="button" aria-pressed="true" aria-label="Sound on; click to mute music and timer ding">Sound: on</button></header>
+<section id="setup">
+<div class="intro"><div class="eyebrow">A little Tagalog. A lot of laughs.</div><h1>On your forehead.<br><span>Sa Tagalog naman!</span></h1><p>Two teams. The same word. Who can guess it first?</p></div>
+<div class="layout"><form class="card" id="settings"><h2>Make it your round</h2><div class="field"><label for="mode">Game mode</label><select id="mode"><option value="teams" selected>Two teams · First correct answer wins</option><option value="solo">Classic · One player guessing</option></select></div>
+<div class="field"><label for="category">Category</label><select id="category"><option value="all">Halo-halo · Everything</option><option value="things">Mga Bagay · Things</option><option value="animals">Mga Hayop · Animals</option><option value="food">Pagkain · Food</option><option value="actions">Mga Kilos · Actions</option><option value="places">Mga Lugar · Places</option><option value="people">Mga Tao · People</option><option value="missionary">Gawaing Misyonero · Missionary Work</option></select></div>
+<div class="field"><span class="field-title" id="difficulty-label">Difficulty</span><div class="choices" role="group" aria-labelledby="difficulty-label"><button class="choice" type="button" data-difficulty="easy" aria-pressed="false">Easy</button><button class="choice" type="button" data-difficulty="mixed" aria-pressed="true">Easy + medium</button><button class="choice" type="button" data-difficulty="medium" aria-pressed="false">Medium</button></div></div>
+<div class="field"><span class="field-title" id="time-label">Round length</span><div class="choices" role="group" aria-labelledby="time-label"><button class="choice" type="button" data-duration="30" aria-pressed="false">30 sec</button><button class="choice" type="button" data-duration="60" aria-pressed="true">60 sec</button><button class="choice" type="button" data-duration="90" aria-pressed="false">90 sec</button></div></div>
+<button class="primary" type="submit">Tara, laro! &nbsp; →</button><p class="note" id="deck-count"></p></form>
+<aside class="how" id="how"><h2>Paano maglaro?</h2><div class="step"><b>1</b><p><strong>Hold the screen to your forehead.</strong><br>Your friends see the word. You do the guessing!</p></div><div class="step"><b>2</b><p><strong>Give clues or act it out.</strong><br>Describe it in Tagalog. Don’t say the word itself.</p></div><div class="step"><b>3</b><p><strong>Tap Correct or Incorrect.</strong><br>Let a friend tap. Every tap brings a new word.</p></div><div class="tip">Mas masaya kapag marami! Turn your phone sideways for a bigger word. No tilting needed.</div></aside></div>
+</section>
+<section id="game" class="game-area" hidden aria-label="Current round"><div class="game-top"><button class="quiet" id="pause" type="button">Pause</button><div class="game-meta"><span id="score-label">0 correct</span><span class="timer" id="timer" role="timer">60s</span></div><button class="quiet" id="end" type="button">End round</button></div><div id="team-board" class="team-board" hidden>
+<section class="team-panel" aria-label="Left team"><div class="team-heading">Left team <span class="team-points" id="left-score">0</span></div><div class="word-card"><div class="word-label" id="left-label">Same word. Race to guess!</div><div class="word" id="left-word"></div><div class="progress"><span id="left-progress"></span></div></div><div class="actions"><button class="wrong" id="left-wrong" type="button">A · Wrong</button><button class="correct" id="left-correct" type="button">D · Correct</button></div><p class="team-status" id="left-status" aria-live="polite"></p></section>
+<section class="team-panel right" aria-label="Right team"><div class="team-heading">Right team <span class="team-points" id="right-score">0</span></div><div class="word-card"><div class="word-label" id="right-label">Same word. Race to guess!</div><div class="word" id="right-word"></div><div class="progress"><span id="right-progress"></span></div></div><div class="actions"><button class="wrong" id="right-wrong" type="button">← · Wrong</button><button class="correct" id="right-correct" type="button">→ · Correct</button></div><p class="team-status" id="right-status" aria-live="polite"></p></section>
+</div><div class="team-tools" id="team-tools" hidden><button class="quiet" id="skip-shared" type="button">Neither team? Skip word</button></div>
+<div id="solo-board"><div class="word-card"><div class="word-label" id="word-label">Get ready</div><div class="word" id="word" aria-live="polite"></div><p class="ready-note" id="ready-note">Screen to your forehead!</p><div class="progress"><span id="progress"></span></div></div><div class="actions"><button class="wrong" id="incorrect" type="button" disabled>✕ &nbsp; Incorrect</button><button class="correct" id="correct" type="button" disabled>✓ &nbsp; Correct</button></div></div><p class="game-hint" id="game-hint">A friend taps the buttons · Keyboard: ← Incorrect / Correct → · Space to pause</p><p class="round-status" id="round-status" aria-live="polite"></p></section>
+<section id="summary" class="summary card" hidden><div class="eyebrow">Round complete</div><h1 id="summary-title">Ang galing!</h1><div id="team-summary" class="team-summary" hidden><div><span>Left team</span><strong id="left-final">0</strong></div><div><span>Right team</span><strong id="right-final">0</strong></div></div><div id="solo-summary"><div class="score" id="final-score">0</div><p>words guessed correctly</p><div class="stats"><div><strong id="final-wrong">0</strong><span>Incorrect / skipped</span></div><div><strong id="final-total">0</strong><span>Words attempted</span></div></div></div><div class="results" id="results"></div><div class="summary-buttons"><button class="quiet" id="home" type="button">Settings</button><button class="primary" id="again" type="button">Play again &nbsp; ↻</button></div></section>
+<footer id="footer">Made for your next barkada game night.</footer>
+</main>
+<script>
+'use strict';
+// All game data stays on this device. No requests, libraries, or tracking.
+const lists={
+things:{easy:'Bahay|Pinto|Bintana|Upuan|Mesa|Kama|Unan|Kumot|Sapatos|Tsinelas|Damit|Sombrero|Payong|Bag|Libro|Lapis|Papel|Gunting|Salamin|Orasan|Telepono|Bola|Kandila|Sabon|Tuwalya',medium:'Susi|Pitaka|Suklay|Sipilyo|Walis|Basurahan|Kutsara|Tinidor|Kawali|Kaldero|Takure|Sandok|Hagdan|Duyan|Saranggola|Pamaypay|Alkansiya|Plantsa|Singsing|Kuwintas|Sinturon|Posporo|Tali|Pako|Martilyo'},
+animals:{easy:'Aso|Pusa|Ibon|Isda|Baboy|Baka|Kabayo|Manok|Daga|Pato|Kambing|Palaka|Ahas|Langgam|Lamok|Unggoy|Leon|Elepante|Kuneho|Pagong',medium:'Kalabaw|Paruparo|Gagamba|Ipis|Bubuyog|Tipaklong|Tutubi|Paniki|Buwaya|Pating|Balyena|Pugita|Hipon|Alimango|Agila|Kuwago|Uod|Suso|Langaw|Tandang'},
+food:{easy:'Kanin|Tinapay|Itlog|Gatas|Tubig|Kape|Saging|Mangga|Mansanas|Pakwan|Isda|Manok|Adobo|Sinigang|Lumpia|Pancit|Keso|Asin|Asukal|Sorbetes',medium:'Kare-kare|Tinola|Champorado|Lugaw|Tahô|Suman|Bibingka|Puto|Kutsinta|Balut|Turon|Banana cue|Lechon|Longganisa|Tocino|Talong|Ampalaya|Kalabasa|Kamote|Pechay|Bawang|Sibuyas|Luya|Gata|Buko|Ube|Langka|Rambutan|Durian|Bayabas'},
+actions:{easy:'Kumain|Uminom|Matulog|Tumakbo|Lumakad|Tumalon|Sumayaw|Kumanta|Tumawa|Umiyak|Lumangoy|Magluto|Maligo|Magbasa|Magsulat|Maglaro|Manalangin|Yumakap|Pumalakpak|Umupo',medium:'Magwalis|Maghugas ng pinggan|Maglaba|Mamili|Magtanim|Mangisda|Magmaneho|Magbisikleta|Magsepilyo|Magsuklay|Humilik|Bumahing|Umubo|Magtago|Maghabulan|Magpinta|Manahi|Magplantsa|Mag-igib|Manguha ng mangga|Magbalat ng saging|Magmasahe|Magpakuha ng litrato|Magpatintero|Magpahinga'},
+places:{easy:'Paaralan|Simbahan|Ospital|Palengke|Kusina|Banyo|Silid|Dagat|Bundok|Ilog|Hardin|Bukid|Tindahan|Restawran|Bangko',medium:'Paliparan|Pantalan|Aklatan|Botika|Munisipyo|Palaruan|Sementeryo|Panaderya|Talipapa|Talon|Kuweba|Isla|Tulay|Istasyon ng pulis|Sari-sari store|Sinehan|Pagawaan|Kantina|Plaza|Sakahan'},
+people:{easy:'Nanay|Tatay|Ate|Kuya|Lolo|Lola|Bata|Sanggol|Guro|Doktor|Pulis|Kaibigan|Pamilya|Kapitbahay|Estudyante',medium:'Magsasaka|Mangingisda|Tindero|Karpintero|Panadero|Kusinero|Mananahi|Mekaniko|Bumbero|Sundalo|Dentista|Nars|Kartero|Barangay captain|Drayber|Artista|Mang-aawit|Mananayaw|Manlalaro|Guwardiya'},
+missionary:{easy:"Misyonero|Misyonera|Misyon|Kasama|Kapilya|Templo|Biblia|Aklat ni Mormon|Jesucristo|Diyos Ama|Espiritu Santo|Propeta|Apostol|Obispo|Binyag|Panalangin|Pananampalataya|Pagsisisi|Patotoo|Ebanghelyo|Sakramento|Himno|Paglilingkod|Banal na Kasulatan|Miyembro|Pag-ibig|Pag-asa|Pagpapatawad|Pagpapala|Himala|Linggo|Tagapagligtas|Pamilya ni Lehi|Nephi|Moroni|Joseph Smith|Unang Pangitain|Plano ng Diyos|Anak ng Diyos|Buhay na Walang Hanggan",medium:"Priesthood|Pagbabayad-sala|Pagkabuhay na Mag-uli|Panunumbalik|Tipan|Ordenansa|Pagpapatong ng mga Kamay|Kaloob na Espiritu Santo|Plano ng Kaligtasan|Salita ng Karunungan|Batas ng Kalinisang-puri|Ikapu|Pag-aayuno|Handog-ayuno|Araw ng Sabbath|Pulong-sakramento|Pangkalahatang Kumperensya|Pangulo ng Misyon|Pag-aaral ng Kasama|Personal na Pag-aaral|Araw ng Paghahanda|Paglipat ng Area|Pulong ng Distrito|Kumperensya ng Zone|Magbahagi ng Patotoo|Magturo ng Leksyon|Mag-anyaya sa Simbahan|Magbasa ng mga Talata|Kumatok sa Pinto|Magpakilala sa mga Tao|Magbigay ng Aklat ni Mormon|Mag-anyayang Magpabinyag|Maglingkod sa Kapwa|Manalangin nang Magkasama|Magturo ng Panalangin|Bisitahin ang Miyembro|Maghanap ng mga Tinuturuan|Bumalik sa Appointment|Sumulat sa Pamilya|Mag-aral ng Tagalog|Mag-ulat sa Lider|Magtakda ng Mithiin|Doktrina at mga Tipan|Mahalagang Perlas|Puno ng Buhay|Gabay ng Espiritu|Pagbabasbas sa Maysakit|Tubig ng Binyag|Tubig at Tinapay|Paglalakbay ni Lehi"}
+};
+const bank=Object.entries(lists).flatMap(([category,levels])=>Object.entries(levels).flatMap(([difficulty,words])=>words.split('|').map(word=>({word,category,difficulty}))));
+const $=id=>document.getElementById(id);
+let difficulty='mixed',duration=60,phase='setup',deck=[],seen=new Set(),history=[],current=null,remaining=60000,deadline=0,tick=null,countdownTick=null,countdown=3,lastTap=0;
+let mode='teams',teamScores=[0,0],teamTaps=[-Infinity,-Infinity],pendingAdvance=false,unlockAt=0;
+// Small original melody synthesized locally; audio begins only after a tap.
+let audio=null,master=null,musicTick=null,musicStep=0,nextBeat=0,soundOn=true;
+const voices=new Set();
+function prepareAudio(){
+  if(!soundOn||typeof window==='undefined')return;
+  try{
+    const AudioEngine=window.AudioContext||window.webkitAudioContext;
+    if(!AudioEngine)return;
+    if(!audio){audio=new AudioEngine();master=audio.createGain();master.gain.value=.22;master.connect(audio.destination);}
+    if(audio.state==='suspended')audio.resume().catch(()=>{});
+  }catch(error){/* Unsupported audio must never interrupt a round. */}
+}
+function tone(frequency,when,length,volume,type='sine'){
+  if(!audio||!soundOn)return;
+  const oscillator=audio.createOscillator(),gain=audio.createGain();
+  oscillator.type=type;oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(0,when);gain.gain.linearRampToValueAtTime(volume,when+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+length);
+  oscillator.connect(gain);gain.connect(master);voices.add(oscillator);
+  oscillator.onended=()=>{voices.delete(oscillator);oscillator.disconnect();gain.disconnect();};
+  oscillator.start(when);oscillator.stop(when+length+.025);
+}
+function stopMusic(){
+  clearInterval(musicTick);musicTick=null;
+  for(const oscillator of voices){try{oscillator.stop();}catch(error){}}
+  voices.clear();
+}
+function scheduleMusic(){
+  if(!audio||audio.state!=='running'||phase!=='playing'||!soundOn)return;
+  const melody=[72,76,79,76,74,77,81,77,76,79,84,79,74,77,79,71];
+  const bass=[48,53,45,55];
+  // Skip stale beats after the browser stalls instead of playing them all at once.
+  nextBeat=Math.max(nextBeat,audio.currentTime);
+  while(nextBeat<audio.currentTime+.15){
+    const note=melody[musicStep%melody.length];
+    tone(440*2**((note-69)/12),nextBeat,.17,.24,'sine');
+    if(musicStep%4===0)tone(440*2**((bass[Math.floor(musicStep/4)%4]-69)/12),nextBeat,.44,.20,'triangle');
+    musicStep++;nextBeat+=.25;
+  }
+}
+function startMusic(){
+  stopMusic();if(!soundOn||!audio)return;
+  nextBeat=audio.currentTime+.04;scheduleMusic();musicTick=setInterval(scheduleMusic,100);
+}
+function timerDing(){
+  if(!audio||!soundOn)return;
+  const when=audio.currentTime+.025;
+  tone(1046.5,when,1.1,.65);tone(2093,when,.65,.18);
+  tone(1318.5,when+.18,1.15,.5);
+}
+$('sound').addEventListener('click',()=>{
+  soundOn=!soundOn;$('sound').textContent=soundOn?'Sound: on':'Sound: off';
+  $('sound').setAttribute('aria-pressed',String(soundOn));
+  $('sound').setAttribute('aria-label',soundOn?'Sound on; click to mute music and timer ding':'Sound off; click to enable music and timer ding');
+  if(soundOn){prepareAudio();if(phase==='playing')startMusic();}else stopMusic();
+});
+function configureMode(){
+  mode=$('mode').value;
+  $('how').innerHTML=mode==='teams'?'<h2>Team showdown</h2><div class="step"><b>1</b><p><strong>Two guessers face away from the screen.</strong><br>Each team gives clues in Tagalog for the same word.</p></div><div class="step"><b>2</b><p><strong>Left team: A = wrong, D = correct.</strong><br>Right team: left arrow = wrong, right arrow = correct. Let a teammate judge and press the keys.</p></div><div class="step"><b>3</b><p><strong>First correct answer earns one point.</strong><br>Both screens advance together. Wrong answers keep the word in play, with no points lost.</p></div><div class="tip">If neither team can guess, use Skip word. Most points when time runs out wins. Space pauses the game.</div>':'<h2>Classic mode</h2><div class="step"><b>1</b><p>Hold the screen to your forehead while friends give clues in Tagalog.</p></div><div class="step"><b>2</b><p>Tap Correct or Incorrect to advance. Right arrow = correct, left arrow = incorrect.</p></div><div class="tip">Guess as many words as you can before time runs out!</div>';
+}
+function renderTeams(){
+  const teams=mode==='teams';$('team-board').hidden=!teams;$('team-tools').hidden=!teams;$('solo-board').hidden=teams;
+  $('game-hint').textContent=teams?'Left: A wrong / D correct · Right: ← wrong / → correct · Space: pause':'Keyboard: ← Incorrect / Correct → · Space to pause';
+  for(let i=0;i<2;i++){
+    const side=i===0?'left':'right';$(side+'-score').textContent=teamScores[i];
+    $(side+'-word').textContent=phase==='countdown'?countdown:phase==='paused'?'Paused':current?current.word:'';
+    $(side+'-label').textContent=phase==='countdown'?'Get ready':phase==='paused'?'Take a breather':pendingAdvance?'Point awarded!':'Same word. Race to guess!';
+    $(side+'-progress').style.width=(remaining/(duration*1000)*100)+'%';
+  }
+}
+function teamAnswer(team,correct){
+  if(mode!=='teams'||phase!=='playing')return;updateTimer();
+  if(phase!=='playing'||pendingAdvance)return;
+  const now=performance.now();if(now-teamTaps[team]<220)return;teamTaps[team]=now;
+  const side=team===0?'left':'right',name=team===0?'Left team':'Right team';
+  if(!correct){$(side+'-status').textContent='Wrong — keep guessing!';return;}
+  history.push({word:current.word,correct:true,team});teamScores[team]++;
+  pendingAdvance=true;unlockAt=now+700;
+  $('left-status').textContent=team===0?'+1 point!':'Left team got it first.';
+  $('right-status').textContent=team===1?'+1 point!':'Right team got it first.';
+  $('round-status').textContent=name+' wins this word: '+current.word;
+  $('score-label').textContent=teamScores[0]+' : '+teamScores[1];
+  controls(false);renderTeams();
+}
+function skipShared(){
+  if(mode!=='teams'||phase!=='playing')return;updateTimer();if(phase!=='playing'||pendingAdvance)return;
+  history.push({word:current.word,correct:false,team:null});pendingAdvance=true;unlockAt=performance.now()+700;
+  $('left-status').textContent='Skipped — no point.';$('right-status').textContent='Skipped — no point.';
+  $('round-status').textContent='Neither team scored: '+current.word;controls(false);renderTeams();
+}
+function pool(){return bank.filter(w=>($('category').value==='all'||w.category===$('category').value)&&(difficulty==='mixed'||w.difficulty===difficulty));}
+function updateCount(){const count=new Set(pool().map(w=>w.word.toLocaleLowerCase())).size;$('deck-count').textContent=count+' words · No repeats until the deck is used up';}
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
+function refill(){const unique=[...new Map(pool().map(w=>[w.word.toLocaleLowerCase(),w])).values()];let available=unique.filter(w=>!seen.has(w.word.toLocaleLowerCase()));if(!available.length){seen.clear();available=unique;}$('round-status').textContent='';deck=shuffle(available);}
+function nextWord(){if(!deck.length)refill();current=deck.pop();seen.add(current.word.toLocaleLowerCase());$('word').textContent=current.word;$('word-label').textContent='Hulaan ang salita · Guess the word';if(mode==='teams'){$('left-status').textContent='';$('right-status').textContent='';}renderTeams();}
+function show(view){for(const id of ['setup','game','summary'])$(id).hidden=id!==view;$('footer').hidden=view==='game';}
+function controls(enabled){for(const id of ['correct','incorrect','left-wrong','left-correct','right-wrong','right-correct','skip-shared'])$(id).disabled=!enabled;}
+function clearTimers(){clearInterval(tick);clearInterval(countdownTick);tick=null;countdownTick=null;}
+function start(){teamScores=[0,0];teamTaps=[-Infinity,-Infinity];pendingAdvance=false;unlockAt=0;$('left-status').textContent='';$('right-status').textContent='';stopMusic();prepareAudio();musicStep=0;clearTimers();history=[];current=null;remaining=duration*1000;countdown=3;phase='countdown';lastTap=0;show('game');controls(false);$('pause').disabled=true;$('pause').textContent='Pause';$('timer').textContent=duration+'s';$('timer').classList.remove('urgent');$('score-label').textContent=mode==='teams'?'0 : 0':'0 correct';$('progress').style.width='100%';$('word-label').textContent='Get ready';$('word').textContent=countdown;$('word').classList.add('countdown');$('ready-note').hidden=false;$('round-status').textContent='';renderTeams();countdownTick=setInterval(()=>{countdown--;if(countdown>0){$('word').textContent=countdown;renderTeams();}else{clearInterval(countdownTick);countdownTick=null;$('word').classList.remove('countdown');$('ready-note').hidden=true;$('pause').disabled=false;phase='playing';nextWord();startMusic();deadline=performance.now()+remaining;controls(!pendingAdvance);renderTeams();tick=setInterval(updateTimer,100);}},1000);}
+function updateTimer(){if(phase!=='playing')return;remaining=Math.max(0,deadline-performance.now());$('timer').textContent=Math.ceil(remaining/1000)+'s';$('timer').classList.toggle('urgent',remaining<=10000);$('progress').style.width=(remaining/(duration*1000)*100)+'%';if(remaining<=0){finish('Time’s up!',true);return;}if(mode==='teams'&&pendingAdvance&&performance.now()>=unlockAt){pendingAdvance=false;nextWord();controls(true);}renderTeams();}
+function answer(correct){if(mode==='teams'||phase!=='playing')return;updateTimer();if(phase!=='playing')return;const now=performance.now();if(now-lastTap<220)return;lastTap=now;history.push({word:current.word,correct});$('score-label').textContent=history.filter(x=>x.correct).length+' correct';$('round-status').textContent=(correct?'Correct! ':'Skipped: ')+current.word;nextWord();}
+function pause(){if(phase==='playing'){updateTimer();if(phase!=='playing')return;if(pendingAdvance)unlockAt=Math.max(0,unlockAt-performance.now());phase='paused';stopMusic();clearInterval(tick);tick=null;controls(false);$('word-label').textContent='Take a breather';$('word').textContent='Paused';$('pause').textContent='Resume';renderTeams();}else if(phase==='paused'){prepareAudio();phase='playing';if(pendingAdvance)unlockAt=performance.now()+unlockAt;startMusic();$('word').textContent=current.word;$('word-label').textContent='Hulaan ang salita · Guess the word';$('pause').textContent='Pause';deadline=performance.now()+remaining;controls(true);tick=setInterval(updateTimer,100);}}
+function finish(title,timedOut=false){clearTimers();stopMusic();if(timedOut)timerDing();phase='summary';controls(false);$('word').classList.remove('countdown');show('summary');const score=history.filter(x=>x.correct).length;$('summary-title').textContent=title;$('final-score').textContent=score;$('final-wrong').textContent=history.length-score;$('final-total').textContent=history.length;$('team-summary').hidden=mode!=='teams';$('solo-summary').hidden=mode==='teams';$('left-final').textContent=teamScores[0];$('right-final').textContent=teamScores[1];if(mode==='teams')$('summary-title').textContent=teamScores[0]===teamScores[1]?'It’s a tie!':teamScores[0]>teamScores[1]?'Left team wins!':'Right team wins!';const results=$('results');results.replaceChildren();for(const item of history){const row=document.createElement('div');row.className='result';const word=document.createElement('strong');word.textContent=item.word;const status=document.createElement('span');status.className=item.correct?'yes':'no';status.textContent=item.correct?'✓ Correct':'✕ Incorrect';if(mode==='teams')status.textContent=item.correct?(item.team===0?'Left team +1':'Right team +1'):'Skipped';row.append(word,status);results.append(row);}if(!history.length){const message=document.createElement('p');message.textContent='Ready when you are. Try another round!';results.append(message);}}
+document.querySelectorAll('[data-difficulty]').forEach(button=>button.addEventListener('click',()=>{difficulty=button.dataset.difficulty;document.querySelectorAll('[data-difficulty]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));deck=[];updateCount();}));
+document.querySelectorAll('[data-duration]').forEach(button=>button.addEventListener('click',()=>{duration=Number(button.dataset.duration);document.querySelectorAll('[data-duration]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
+$('category').addEventListener('change',()=>{deck=[];updateCount();});$('settings').addEventListener('submit',event=>{event.preventDefault();start();});$('correct').addEventListener('click',()=>answer(true));$('incorrect').addEventListener('click',()=>answer(false));$('pause').addEventListener('click',pause);$('end').addEventListener('click',()=>finish('Nice round!'));$('again').addEventListener('click',start);$('home').addEventListener('click',()=>{phase='setup';show('setup');});
+document.addEventListener('keydown',event=>{if(event.repeat||!['playing','paused'].includes(phase))return;if(event.code==='Space'){event.preventDefault();pause();return;}if(phase!=='playing')return;if(mode==='teams'){const keys={KeyA:[0,false],KeyD:[0,true],ArrowLeft:[1,false],ArrowRight:[1,true]};if(keys[event.code]){event.preventDefault();teamAnswer(...keys[event.code]);}}else if(event.code==='ArrowRight'){event.preventDefault();answer(true);}else if(event.code==='ArrowLeft'){event.preventDefault();answer(false);}});
+$('mode').addEventListener('change',configureMode);$('left-wrong').addEventListener('click',()=>teamAnswer(0,false));$('left-correct').addEventListener('click',()=>teamAnswer(0,true));$('right-wrong').addEventListener('click',()=>teamAnswer(1,false));$('right-correct').addEventListener('click',()=>teamAnswer(1,true));$('skip-shared').addEventListener('click',skipShared);configureMode();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='playing')pause();});updateCount();
+</script>
+</body>
+</html>
